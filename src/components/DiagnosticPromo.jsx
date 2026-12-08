@@ -6,7 +6,7 @@ const TOOLS = [
     href: '/audit',
     name: 'Operations Health Check',
     body:
-      'Ten questions about how the business runs today. You get an operations score, the hours a week you are losing to manual work, and the gaps that are causing it.',
+      'Ten questions about how the business runs today. You get an operations score, an estimate of the hours a week going to manual work, and the gaps behind it.',
     cta: 'Start the health check',
   },
   {

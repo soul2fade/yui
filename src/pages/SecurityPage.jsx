@@ -4,6 +4,10 @@ import { APP_URL, EMAIL, FOUNDER_EMAIL, PHONE, POSTAL_ADDRESS, SECURITY_EMAIL } 
 // Ported from the prior brand's security & disclosure page. Only the business
 // name, domains, and contact addresses changed; the scope, subprocessor list and
 // data-handling practices carried over as-is.
+// Rechecked 2026-12-08 against the app's code, its live response headers and
+// Supabase's security page. Claims that could not be confirmed were removed or
+// narrowed (data handling, retention, encryption in transit, access controls).
+// Do not add a claim here without checking it against the app first.
 const SECTIONS = [
   {
     heading: '1. Reporting a vulnerability',
@@ -52,7 +56,16 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '4. Out of scope',
+    heading: '4. Builds outside the app',
+    content: [
+      {
+        type: 'p',
+        text: 'Workflows we build outside the app run on accounts in your name, billed to you directly. Assessments use view-only access, and when an engagement ends we remove our access.',
+      },
+    ],
+  },
+  {
+    heading: '5. Out of scope',
     content: [
       {
         type: 'p',
@@ -73,7 +86,7 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '5. Safe harbor',
+    heading: '6. Safe harbor',
     content: [
       {
         type: 'p',
@@ -86,7 +99,7 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '6. Subprocessors',
+    heading: '7. Subprocessors',
     content: [
       {
         type: 'p',
@@ -121,7 +134,7 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '7. Data handling for connected platforms',
+    heading: '8. Data handling for connected platforms',
     content: [
       {
         type: 'p',
@@ -131,16 +144,18 @@ const SECTIONS = [
         type: 'ul',
         items: [
           'OAuth tokens are encrypted at rest using AES-256-GCM with a key held outside the database, so a stolen database alone does not yield usable credentials.',
-          'Tokens are never logged. Error reports sent to our monitoring system have Authorization headers, cookies, and OAuth-shaped query parameters replaced with [Filtered] before transmission.',
-          'Customer data is fetched on demand and cached only briefly (up to four hours) to reduce upstream API load. Cached values are deleted on disconnect.',
-          'Disconnecting removes the data. When you disconnect a platform, whether from within our app or from the connected platform’s settings, we revoke the OAuth token, null the encrypted token fields, clear cached values, and strip platform-derived numerical blocks from prior chat history. This happens synchronously at the time of disconnect, not on a delay.',
-          'Audit log entries for connection lifecycle events (connect, refresh, disconnect) are retained for security and compliance purposes but contain no customer-readable platform data.',
+          'Error reports sent to our monitoring system have Authorization headers, cookies, and OAuth-shaped query parameters replaced with [Filtered] before transmission.',
+          'Customer data is fetched on demand and cached only briefly (up to four hours) to reduce upstream API load.',
+          // Only QuickBooks runs the full cleanup on disconnect in the app today;
+          // the other four only mark the connection revoked, and their 30-day
+          // deletion is manual until the app's automatic cleanup ships.
+          'Disconnecting QuickBooks removes its data at the time of disconnect: we revoke the token with Intuit, clear the stored tokens and cached values, and strip QuickBooks figures from prior chat history. Disconnecting HubSpot, Gusto, Jobber or Square ends the connection right away, and that platform’s stored tokens and cached data are deleted within 30 days.',
         ],
       },
     ],
   },
   {
-    heading: '8. Data retention & deletion',
+    heading: '9. Data retention & deletion',
     content: [
       {
         type: 'p',
@@ -148,21 +163,21 @@ const SECTIONS = [
       },
       {
         type: 'p',
-        text: 'Connection-related data tied to a third-party integration (OAuth tokens, cached API responses, platform-derived report blocks in chat) is removed within 30 days of disconnection. In practice this happens synchronously at disconnect time, well before the 30-day limit.',
+        text: 'Connection-related data tied to a third-party integration (OAuth tokens, cached API responses, platform-derived report blocks in chat) is removed within 30 days of disconnection. For QuickBooks, this happens at the time of disconnect.',
       },
     ],
   },
   {
-    heading: '9. Encryption in transit',
+    heading: '10. Encryption in transit',
     content: [
       {
         type: 'p',
-        text: 'All traffic between customers, our application, and our subprocessors uses TLS 1.2 or higher. The marketing site redirects all HTTP requests to HTTPS and sends an HTTP Strict Transport Security header.',
+        text: 'Traffic to the app, this website, and our database provider is encrypted with TLS. This website redirects all HTTP requests to HTTPS, and both the app and this website send an HTTP Strict Transport Security header.',
       },
     ],
   },
   {
-    heading: '10. Encryption at rest',
+    heading: '11. Encryption at rest',
     content: [
       {
         type: 'p',
@@ -171,16 +186,16 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '11. Access controls',
+    heading: '12. Access controls',
     content: [
       {
         type: 'p',
-        text: `Database, hosting, and OAuth-provider administration accounts require multi-factor authentication. Access to production data is limited to the founder (${FOUNDER_EMAIL}) and is used only for support, incident response, and platform maintenance.`,
+        text: `Our database, hosting, and source code accounts have multi-factor authentication turned on. Access to production data is limited to the founder (${FOUNDER_EMAIL}) and is used only for support, incident response, and platform maintenance.`,
       },
     ],
   },
   {
-    heading: '12. Updates to this policy',
+    heading: '13. Updates to this policy',
     content: [
       {
         type: 'p',
@@ -189,7 +204,7 @@ const SECTIONS = [
     ],
   },
   {
-    heading: '13. Questions',
+    heading: '14. Questions',
     content: [
       {
         type: 'ul',
@@ -212,7 +227,7 @@ export default function SecurityPage() {
       metaTitle="Security & vulnerability disclosure | Yui"
       description="How to report a security issue to Yui, what to expect, the subprocessors we rely on, and how we handle data on connected platforms."
       path="/security"
-      updated="September 2026"
+      updated="December 2026"
       intro="We take the security of Yui seriously. This page covers how to report a security issue, what to expect when you do, the third-party services we rely on to deliver the product, and how we handle customer data on connected platforms."
       sections={SECTIONS}
     />

@@ -6,6 +6,7 @@ import Services from '../components/Services'
 import HowItWorks from '../components/HowItWorks'
 import Work from '../components/Work'
 import Pricing from '../components/Pricing'
+import Ownership from '../components/Ownership'
 import AboutSection from '../components/AboutSection'
 import FAQ from '../components/FAQ'
 import ClosingCTA from '../components/ClosingCTA'
@@ -25,6 +26,7 @@ export default function HomePage() {
       <HowItWorks />
       <Work />
       <Pricing />
+      <Ownership />
       <AboutSection />
       <FAQ />
       <ClosingCTA />

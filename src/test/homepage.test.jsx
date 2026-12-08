@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import { renderRoute } from './renderRoute'
 
 describe('homepage', () => {
@@ -7,7 +7,7 @@ describe('homepage', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: /keep your tools\. lose the busywork/i })
     ).toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: /book a fit call/i }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: /book a 15-minute call/i }).length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: /see how it works/i })).toBeInTheDocument()
   })
 
@@ -33,6 +33,7 @@ describe('homepage', () => {
       'how-it-works',
       'work',
       'pricing',
+      'ownership',
       'about',
       'faq',
       'contact',
@@ -113,6 +114,20 @@ describe('homepage', () => {
     expect(pricing.textContent).toMatch(/written instructions, so you never depend on us/i)
   })
 
+  // The Ownership section restates the FAQ's ownership terms. The hosted app is
+  // the one exception, so the Sprint-build wording and the Security link must stay.
+  it('lists the ownership terms and points the app exception at Security', () => {
+    renderRoute('/')
+    const section = document.getElementById('ownership')
+    expect(section.querySelectorAll('li')).toHaveLength(6)
+    expect(section.textContent).toMatch(/every workflow sprint build runs on accounts in your name/i)
+    expect(section.textContent).toMatch(/if you leave, we remove our access/i)
+    const faq = document.getElementById('faq')
+    expect(faq.textContent).toMatch(/operations hub app is the exception/i)
+    const link = within(section).getByRole('link', { name: 'Security page' })
+    expect(link).toHaveAttribute('href', '/security')
+  })
+
   it('shows the work cards', () => {
     renderRoute('/')
     expect(screen.getByRole('heading', { name: 'Budget Stress Test' })).toBeInTheDocument()
@@ -133,13 +148,13 @@ describe('homepage', () => {
   // The live test is a real call from a real person. Her details are blurred in
   // the recording, and every other pipeline row is seeded. The card has to say
   // both, or the clip reads as a customer result.
-  // The live test leads the section: it is the strongest example.
+  // The custom build leads the section; the live test follows it.
   it('shows the live test first in the work section', () => {
     renderRoute('/')
     const work = document.getElementById('work')
     const headings = [...work.querySelectorAll('h3')].map((h) => h.textContent)
-    expect(headings[0]).toBe('Missed-Call Follow-Up')
-    expect(work.querySelector('video')).toHaveAttribute('src', '/work/missed-call-live-test.mp4')
+    expect(headings[0]).toBe('Connected Operations Hub')
+    expect(work.querySelector('video')).toHaveAttribute('src', '/work/ai-operations-assistant.mp4')
   })
 
   it('labels the live test as a real call with blurred caller details', () => {

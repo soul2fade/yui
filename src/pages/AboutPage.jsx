@@ -145,7 +145,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <BookingLink>Book a fit call</BookingLink>
+              <BookingLink>Book a 15-minute call</BookingLink>
               <a href={`mailto:${EMAIL}`} className="btn btn-outline-ink">
                 {EMAIL}
               </a>

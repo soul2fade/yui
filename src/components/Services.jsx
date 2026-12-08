@@ -2,22 +2,16 @@ import { Eyebrow, Headline } from './ui'
 
 const SERVICES = [
   {
-    name: 'Connected systems',
+    name: 'Make your systems agree',
     body:
-      'Your job software, your books and your payroll each hold a piece of the answer. Nobody has time to assemble it, so the question goes unasked. We connect all three and give you the whole picture, built on the tools you already pay for.',
-    points: ['One answer, without the hunt', 'Quote and proposal drafting', 'Reporting that writes itself'],
+      'Your job software, your books and your payroll each hold part of the picture, and the numbers rarely match. We connect the systems you already pay for so they share information, automate the handoffs between them, and build a custom tool when nothing fits.',
+    points: ['Numbers that match across systems', 'Intake to invoice, no double entry', 'Built on tools you own'],
   },
   {
-    name: 'Operations management',
+    name: 'Run the operating work',
     body:
-      'We take the operating work off your plate and run it on a cadence: scheduling, receivables, vendors, the weekly numbers. Your processes get written down once, so they stop living in one person’s head.',
-    points: ['Weekly operating rhythm', 'Documented, handoff-ready processes', 'Vendor and receivables follow-through'],
-  },
-  {
-    name: 'Automation builds',
-    body:
-      'The handoffs between your tools become automatic. Intake to job, job to invoice, invoice to paid, paid to the report you actually read. We build it, we maintain it, and we hand you the keys.',
-    points: ['Intake to invoice, end to end', 'No more double entry', 'Built on tools you own'],
+      'We take recurring operations work off your team’s plate and run it on a set rhythm: scheduling, receivables, vendors and the weekly numbers. Every build comes with written instructions and a named owner on your team, so nothing depends on us.',
+    points: ['Weekly operating rhythm', 'Vendor and receivables follow-through', 'Documented, handoff-ready processes'],
   },
 ]
 
@@ -27,13 +21,16 @@ export default function Services() {
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-8">
         <Eyebrow>What we do</Eyebrow>
         <Headline as="h2" className="mt-5 max-w-2xl text-4xl text-ink sm:text-5xl">
-          Three ways we take work off your plate
+          Two ways we take work off your plate
         </Headline>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          We fix the process first, then build the system that runs it.
+        </p>
 
         {/* Subgrid keeps the number, heading, body and bullet block on shared row
             tracks, so the divider above the bullets lands at the same height in
             every card regardless of how long the body copy runs. */}
-        <ol className="mt-14 grid gap-5 md:grid-cols-3 md:grid-rows-[auto_auto_1fr_auto]">
+        <ol className="mt-14 grid gap-5 md:grid-cols-2 md:grid-rows-[auto_auto_1fr_auto]">
           {SERVICES.map((service, i) => (
             <li
               key={service.name}

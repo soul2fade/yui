@@ -37,7 +37,7 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <BookingLink className="hidden sm:inline-flex">Book a fit call</BookingLink>
+          <BookingLink className="hidden sm:inline-flex">Book a 15-minute call</BookingLink>
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -67,7 +67,7 @@ export default function Nav() {
           </ul>
           <div className="mx-auto max-w-6xl px-6 pb-5 sm:hidden sm:px-8">
             <BookingLink onClick={close} className="w-full">
-              Book a fit call
+              Book a 15-minute call
             </BookingLink>
           </div>
         </div>

@@ -240,14 +240,16 @@ export default function Pricing() {
                 ))}
               </ul>
               <BookingLink variant="outline-ink" className="mt-7">
-                Book a fit call
+                Book a 15-minute call
               </BookingLink>
             </div>
           ))}
         </div>
 
         <p className="mt-5 text-sm text-muted">
-          Both monthly plans are a month-to-month subscription, with 30 days’ notice to
+          Build management ($500 a month) keeps one finished build running. Ops Essential
+          keeps building: a new Workflow Sprint always in progress, plus the monthly
+          numbers review. Both monthly plans are a month-to-month subscription, with 30 days’ notice to
           cancel. Your monthly rate stays locked for as long as you stay on the same plan.
           Need more locations or systems than Essential covers? That’s Growth. *Growth
           starts at $10,000 a month and is priced in your Statement of Work, based on your
@@ -310,7 +312,7 @@ export default function Pricing() {
                 rel="noopener noreferrer"
                 className="text-ink underline underline-offset-4"
               >
-                Book a fit call
+                Book a 15-minute call
               </a>{' '}
               first.
             </p>

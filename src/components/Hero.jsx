@@ -25,14 +25,15 @@ export default function Hero() {
           </Headline>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-dark">
-            The operator your business is missing. We fix the admin bottlenecks capping
-            your growth, without adding headcount or new software. No dashboards nobody
-            opens. No strategy decks. Systems that run your business when you are not
-            looking at them.
+            For growing businesses with a team in place and software that doesn&apos;t talk
+            to each other. We connect the systems you already pay for, like payroll and
+            accounting, so they share information and the numbers match. Then we run the
+            operating work on a set rhythm: receivables, vendor follow-up, scheduling and
+            the weekly numbers. No new software. No new hires. No strategy decks.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <BookingLink>Book a fit call</BookingLink>
+            <BookingLink>Book a 15-minute call</BookingLink>
             <Link to="/#how-it-works" className="btn btn-outline">
               See how it works
             </Link>

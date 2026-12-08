@@ -6,9 +6,12 @@ import { Eyebrow, Headline } from './ui'
 // Two answers publish terms of their own:
 // - Build management: the Sprint card only names the price. Keep the $500 in
 //   step with the Sprint card.
-// - Ownership: settled Nov 2026. Every build runs on accounts in the client's
-//   name from day one, billed to them directly, so nothing moves when they
-//   leave. The client agreement must say the same thing.
+// - Ownership: settled Nov 2026. Every Workflow Sprint build runs on accounts
+//   in the client's name from day one, billed to them directly, so nothing
+//   moves when they leave. The client agreement must say the same thing.
+//   Exception (Dec 2026): the hosted operations hub app (app.thebenchcoo.com)
+//   runs on Yui's own accounts, so the answer names it. Ownership.jsx restates
+//   these terms; change both together.
 // Never name the underlying platforms here; say "accounts in your name".
 const QUESTIONS = [
   {
@@ -29,7 +32,7 @@ const QUESTIONS = [
   },
   {
     q: 'Who owns what you build, and what if we leave?',
-    a: 'You do. Everything we build runs on accounts in your name, and any new service a build needs is billed to you directly, with the cost listed in your Statement of Work before work starts. If you leave, you keep every build and its written instructions, and we remove our access. Or keep us on any build for $500 a month.',
+    a: 'You do. Every Workflow Sprint build runs on accounts in your name, and any new service a build needs is billed to you directly, with the cost listed in your Statement of Work before work starts. If you leave, you keep every build and its written instructions, and we remove our access. Or keep us on any build for $500 a month. Our operations hub app is the exception: it runs on our platform, and our Security page explains how we protect it.',
   },
   {
     q: 'Can we cancel a monthly plan?',
@@ -40,8 +43,8 @@ const QUESTIONS = [
     a: 'Yes. Remote clients pay the same monthly price and get reserved working time with us every week, with priorities meetings over video instead of site visits.',
   },
   {
-    q: 'What happens on the fit call?',
-    a: 'Fifteen minutes. We ask what breaks most often and where your week goes. If we are not the right help, we say so on the call.',
+    q: 'What happens on the 15-minute call?',
+    a: 'We ask what breaks most often and where your week goes. If we are not the right help, we say so on the call.',
   },
 ]
 

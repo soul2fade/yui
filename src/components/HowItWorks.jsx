@@ -2,8 +2,8 @@ import { Eyebrow, Headline } from './ui'
 
 const STEPS = [
   {
-    name: 'Fit call',
-    detail: '15 minutes',
+    name: '15-minute call',
+    detail: 'Free',
     body:
       'We ask what breaks most often and where your week goes. If we are not the right help, we say so on the call.',
   },

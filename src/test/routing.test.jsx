@@ -28,7 +28,7 @@ describe('routes', () => {
     renderRoute('/privacy')
     const nav = screen.getByRole('navigation', { name: 'Primary' })
     expect(nav).toHaveTextContent('Yui')
-    expect(nav).toHaveTextContent('Book a fit call')
+    expect(nav).toHaveTextContent('Book a 15-minute call')
   })
 
   it('links the footer to the legal pages and the contact address', async () => {
@@ -52,7 +52,7 @@ describe('booking CTAs', () => {
     ['/free-audit', 'free audit'],
   ])('points the fit-call CTA off-site on %s', (path) => {
     renderRoute(path)
-    const ctas = screen.getAllByRole('link', { name: /book a fit call/i })
+    const ctas = screen.getAllByRole('link', { name: /book a 15-minute call/i })
     expect(ctas.length).toBeGreaterThan(0)
     for (const cta of ctas) {
       expect(cta).toHaveAttribute('href', expect.stringMatching(/^https:\/\/cal\.com\//))
