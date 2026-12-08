@@ -403,6 +403,9 @@ function ResultsCard({ result, onReset }) {
             <p className="mono mt-2 text-muted">Critical gaps</p>
           </div>
         </div>
+        <p className="mt-4 text-sm text-muted">
+          Based on your answers. A starting point, not an audit.
+        </p>
       </div>
 
       <div className="card p-8 sm:p-10">
@@ -430,10 +433,10 @@ function ResultsCard({ result, onReset }) {
           Want to see what fixing these looks like<span className="period">?</span>
         </h2>
         <p className="mt-4 leading-relaxed text-muted-dark">
-          Book a fit call. We will walk through your gaps and tell you what it takes to
+          Book a 15-minute call. We will walk through your gaps and tell you what it takes to
           close them, or tell you honestly that you do not need us.
         </p>
-        <BookingLink className="mt-7">Book a fit call</BookingLink>
+        <BookingLink className="mt-7">Book a 15-minute call</BookingLink>
       </div>
 
       <div className="pt-4 text-center">

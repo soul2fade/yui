@@ -41,8 +41,8 @@ export default function ContactPage() {
   return (
     <div data-testid="contact-page">
       <Meta
-        title="Contact: book a fit call with Yui"
-        description="Tell us what keeps breaking in your operation. Fifteen-minute fit calls, no pitch deck. Based in Sacramento."
+        title="Contact: book a 15-minute call with Yui"
+        description="Tell us what keeps breaking in your operation. Fifteen-minute calls, no pitch deck. Based in Sacramento."
         path="/contact"
       />
 
@@ -53,7 +53,7 @@ export default function ContactPage() {
             Tell us what keeps breaking
           </Headline>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            Send this and we will come back with times for a fifteen-minute fit call. No
+            Send this and we will come back with times for a fifteen-minute call. No
             deck, no pressure. If we are not the right help, we will say so.
           </p>
 

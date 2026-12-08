@@ -23,7 +23,7 @@ export const POSTAL_ADDRESS = [
   '5960 South Land Park Dr #608',
   'Sacramento, CA 95822',
 ]
-export const APP_URL = 'app.yuiops.com'
+export const APP_URL = 'app.thebenchcoo.com'
 
 // Fit-call destination. External URLs are fine here: <BookingLink> renders an
 // anchor for them and a router link for internal paths. Swap this one constant

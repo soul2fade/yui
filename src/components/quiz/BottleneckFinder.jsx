@@ -147,7 +147,7 @@ export default function BottleneckFinder() {
                   Fifteen minutes on a call and we will tell you whether this is a fix you
                   can run yourself or one worth handing over.
                 </p>
-                <BookingLink className="mt-7">Book a fit call</BookingLink>
+                <BookingLink className="mt-7">Book a 15-minute call</BookingLink>
               </div>
 
               <div className="pt-8 text-center">

@@ -202,7 +202,7 @@ export default function TermsPage() {
       metaTitle="Terms and conditions | Yui"
       description="The terms that govern use of the Yui website, software, and SMS program."
       path="/terms"
-      updated="September 2026"
+      updated="December 2026"
       intro={`These Terms and Conditions (“Terms”) govern your use of the website, services, software application (as further described in the End User License Agreement below), and SMS text message program offered by Yui, a DBA of ${ENTITY} (“we,” “us,” or “our”). By using our website, the Yui software, contacting us, or opting in to our SMS program, you agree to these Terms.`}
       sections={SECTIONS}
     />

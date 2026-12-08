@@ -13,7 +13,7 @@ export default function ClosingCTA() {
           whether we can fix it, and what it would take.
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <BookingLink>Book a fit call</BookingLink>
+          <BookingLink>Book a 15-minute call</BookingLink>
           <a href={`mailto:${EMAIL}`} className="btn btn-outline">
             {EMAIL}
           </a>
