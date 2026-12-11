@@ -127,6 +127,16 @@ describe('homepage', () => {
     expect(faq.textContent).toMatch(/unused improvements don’t carry over/i)
   })
 
+  // The "How we work" card says what the person on our side does, with one piece
+  // of proof. Managed's card carries the same promise.
+  it('shows that a person checks the work', () => {
+    renderRoute('/')
+    const pricing = document.getElementById('pricing')
+    expect(pricing.textContent).toMatch(/Software runs the steps\. A person checks the results\./)
+    expect(pricing.textContent).toMatch(/27% too high/)
+    expect(pricing.textContent).toMatch(/Checked by a person every week/)
+  })
+
   // Published market ranges sit beside Yui's prices. Firms stay unnamed.
   it('shows what the market usually charges', () => {
     renderRoute('/')

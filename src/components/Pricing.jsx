@@ -75,6 +75,14 @@ const BUILD_INCLUDES = [
   'Everything runs on accounts in your name',
 ]
 
+const HUMAN_CHECKS = [
+  'A named person on our side and a named owner on yours, for every build',
+  'A weekly check of what your builds produced against your systems, on Managed',
+  'A monthly review of whether your job, billing and payroll numbers match, on Essential',
+  'A reply within 1 business day',
+  'On-site across the Sacramento area, or over video',
+]
+
 // Keep it running and Managed publish their terms here and in the FAQ; change
 // both together.
 const PLANS = [
@@ -95,7 +103,7 @@ const PLANS = [
     name: 'Managed',
     price: '$1,000',
     cadence: 'per month',
-    secondary: 'Every build we made for you',
+    secondary: 'Checked by a person every week',
     body: 'Every build kept running, plus a weekly check that each one is doing its job.',
     points: [
       'Every build we made for you kept running, with a reply within 1 business day',
@@ -366,6 +374,25 @@ export default function Pricing() {
         <div className="mt-6 border-t border-line pt-6">
           <h4 className="mono text-muted">Every build includes</h4>
           <Bullets items={BUILD_INCLUDES} />
+        </div>
+
+        {/* The 27% comes from Yui’s own test on sample data (Nov 2026). Keep the
+            tool unnamed. Every bullet restates a term published on a pricing card
+            or in the FAQ; change them together. */}
+        <div className="card mt-5 p-7 sm:p-8">
+          <span className="mono text-accent">How we work</span>
+          <h3
+            className="mt-3 text-2xl text-ink"
+            style={{ fontWeight: 600, letterSpacing: '-0.02em' }}
+          >
+            Software runs the steps. A person checks the results.
+          </h3>
+          <Bullets items={HUMAN_CHECKS} />
+          <p className="mt-5 max-w-2xl leading-relaxed text-muted">
+            In one test we ran on a sample shop’s data, a reporting tool gave a clean
+            unbilled total that was 27% too high. One line from someone who knew how the
+            office types customer names fixed it. That check is the job.
+          </p>
         </div>
 
         <GroupLabel
