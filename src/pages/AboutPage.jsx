@@ -107,8 +107,8 @@ export default function AboutPage() {
             </p>
             <p>
               If your operation is mostly fine and you need one automation built, say so.
-              That is a sprint, not a retainer, and I will tell you as much on the call. If
-              you are the bottleneck for everything and you know it, that is the longer
+              That is a one-time build, not a monthly plan, and I will tell you as much on
+              the call. If you are the bottleneck for everything and you know it, that is the longer
               engagement. Either way, the first call is me asking what breaks most often,
               and telling you honestly whether I am the right help.
             </p>

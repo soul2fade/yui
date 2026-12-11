@@ -3,18 +3,19 @@ import { Eyebrow, Headline } from './ui'
 
 // Every bullet here restates a term already published in FAQ.jsx (the access
 // and ownership answers). If one changes, change both.
-// The hosted operations hub app (app.thebenchcoo.com) runs on Yui's own
-// accounts, not the client's. That is why bullets 2 and 4 say "Workflow Sprint
-// build" and why the last bullet exists. Do not widen bullet 2 back to
-// "everything we build".
+// The hosted operations hub app (app.thebenchcoo.com) is Yui's own platform,
+// not a build made for one client, and runs on Yui's own accounts. That is why
+// bullets 2 and 4 say "every build we make for you" (which excludes it) and why
+// the last bullet names it. Do not widen bullets 2 or 4 to "everything we
+// build".
 const SECURITY_LINK_CLASS =
   'text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent'
 
 const TERMS = [
   'Assessment access is view-only. Nothing gets changed.',
-  'Every Workflow Sprint build runs on accounts in your name.',
+  'Every build we make for you runs on accounts in your name.',
   'Any new service a build needs is billed to you directly, with the cost in your Statement of Work before work starts.',
-  'You keep every Workflow Sprint build and its written instructions.',
+  'You keep every build we make for you and its written instructions.',
   'If you leave, we remove our access.',
   <>
     Our operations hub app is the exception: it runs on our platform, and our{' '}

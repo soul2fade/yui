@@ -3,14 +3,15 @@ import { Eyebrow, Headline } from './ui'
 // Every answer here restates a term already published elsewhere on the site
 // (Pricing, How it works, the remote assessment card). If one of those terms
 // changes, change it here too.
-// Two answers publish terms of their own:
-// - Build management: the Sprint card only names the price. Keep the $500 in
-//   step with the Sprint card.
-// - Ownership: settled Nov 2026. Every Workflow Sprint build runs on accounts
+// Three answers publish terms of their own:
+// - Keep it running and Managed: their terms are published here and on their
+//   pricing cards in Pricing.jsx. Change both together.
+// - Ownership: settled Nov 2026. Every build made for a client runs on accounts
 //   in the client's name from day one, billed to them directly, so nothing
 //   moves when they leave. The client agreement must say the same thing.
 //   Exception (Dec 2026): the hosted operations hub app (app.thebenchcoo.com)
-//   runs on Yui's own accounts, so the answer names it. Ownership.jsx restates
+//   is not a build made for one client. It runs on Yui's own accounts, which is
+//   why the ownership answer names it as the exception. Ownership.jsx restates
 //   these terms; change both together.
 // Never name the underlying platforms here; say "accounts in your name".
 const QUESTIONS = [
@@ -27,16 +28,20 @@ const QUESTIONS = [
     a: 'The full $1,500 counts toward your first month if you start a monthly plan within two weeks of your results. On-site and remote work the same way.',
   },
   {
-    q: 'What does build management cover?',
-    a: 'It keeps a finished build working, for $500 a month per build. We watch for failed runs, fix what breaks, and update the build when one of your systems changes how it connects. We reply within 1 business day. Anything new, like another step, another system, or a new report, is a new Workflow Sprint.',
+    q: 'What does Keep it running cover?',
+    a: 'It keeps one finished build working, for $500 a month per build, starting after the 30 days of fixes. We watch for failed runs, fix what breaks, and update the build when one of your systems changes how it connects. We reply within 1 business day. Anything new, like another step, another system, or a new report, is quoted as a new build.',
+  },
+  {
+    q: 'What does Managed cover?',
+    a: 'For $1,000 a month, we keep every build we made for you running and check its work each week against your systems. When something looks off, we flag it and fix it once you approve. You also get one small improvement a month to a build you already have, using the systems it already connects, and a 30-minute monthly review with the person who owns your builds. Unused improvements don’t carry over. A new process or a new system is quoted as a new build. We reply within 1 business day.',
   },
   {
     q: 'Who owns what you build, and what if we leave?',
-    a: 'You do. Every Workflow Sprint build runs on accounts in your name, and any new service a build needs is billed to you directly, with the cost listed in your Statement of Work before work starts. If you leave, you keep every build and its written instructions, and we remove our access. Or keep us on any build for $500 a month. Our operations hub app is the exception: it runs on our platform, and our Security page explains how we protect it.',
+    a: 'You do. Every build we make for you runs on accounts in your name, and any new service a build needs is billed to you directly, with the cost listed in your Statement of Work before work starts. If you leave, you keep every build and its written instructions, and we remove our access. Or keep us on any build for $500 a month. Our operations hub app is the exception: it runs on our platform, and our Security page explains how we protect it.',
   },
   {
     q: 'Can we cancel a monthly plan?',
-    a: 'Yes. Both plans are month to month, with 30 days’ notice to cancel. No annual contract.',
+    a: 'Yes. All monthly plans are month to month, with 30 days’ notice to cancel. No annual contract.',
   },
   {
     q: 'Do you work with businesses outside Sacramento?',
