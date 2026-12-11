@@ -1,7 +1,15 @@
 import { BookingLink, Eyebrow, Headline } from './ui'
-import { BOOKING_HREF, EMAIL, REMOTE_ASSESSMENT_HREF } from '../site'
+import { BOOKING_HREF, REMOTE_ASSESSMENT_HREF } from '../site'
 
-const TIERS = [
+// Pricing is two questions. Step 1 (BUILDS): what do you need built? One-time
+// builds are sized by how many systems they touch. Step 2 (PLANS): what happens
+// after launch? Hand it off, or keep us on with a monthly plan.
+// History: Small and Connected replace the single "Workflow Sprint" card. Its
+// over-limit rule (split into phases priced at $3,500+ each) is why Connected
+// starts at $7,000: 3 systems is two phases.
+// The build sizes (up to 2 systems, up to 3, more than 3) are reused by Essential
+// and Growth and by MARKET_RATES, so change them together.
+const BUILDS = [
   {
     name: 'Ops Assessment',
     price: '$1,500',
@@ -17,39 +25,97 @@ const TIERS = [
     ],
   },
   {
-    name: 'Workflow Sprint',
+    name: 'Small build',
     // A starting price: the quote is fixed before work starts. Same "+" format as
     // Growth so the price row stays on one line.
     price: '$3,500+',
     cadence: 'one-time',
     secondary: 'Starting price · fixed before we start',
     body: 'Pick the one bottleneck eating your week. We fix the process first, then build the system that runs it.',
-    // The first point is the scope of one Sprint. Essential and Growth reuse it, so
-    // change all three cards together if the system limit changes.
-    // The last point is build management. Its terms (what it covers, the reply
-    // time) live in the FAQ; change both together.
+    // The first point is the scope of a Small build. Essential reuses it.
     points: [
       'One process, connecting up to 2 of the systems you already use',
       'For example: a new inquiry becomes a scheduled job; a closed job sends its invoice; vendor bills land in QuickBooks matched to the PO',
       'Scope signed off in week one, working by week four',
-      'More than 2 systems? We split it into phases and price each one before we start',
-      'A 1-hour handoff with the person on your team who’ll own it',
-      'Written instructions, so you never depend on us',
-      'Fixes for 30 days after launch',
-      'After that, run it yourself, or we’ll keep it running for $500 a month',
+    ],
+  },
+  {
+    name: 'Connected build',
+    price: '$7,000+',
+    cadence: 'one-time',
+    secondary: 'Starting price · fixed before we start',
+    body: 'When the fix spans 3 of your systems, we build it in two phases and price both before we start.',
+    points: [
+      'Up to 3 of the systems you already use, working together',
+      'Built in two phases, both priced before we start',
+      'Timeline fixed in your Statement of Work',
+    ],
+  },
+  {
+    name: 'Custom build',
+    price: 'Quoted',
+    cadence: 'one-time',
+    secondary: 'Priced in your Statement of Work',
+    body: 'More than 3 systems, several locations, or a tool built for how your business runs.',
+    points: [
+      'More than 3 systems, or your own hub or app',
+      'Several locations? We scope those here too',
+      'Scope, price and timeline fixed in your Statement of Work before we start',
+    ],
+  },
+]
+
+// What every one-time build comes with. "Written instructions, so you never
+// depend on us" stays true only because every build runs on accounts in the
+// client's name (see FAQ.jsx).
+const BUILD_INCLUDES = [
+  'A 1-hour handoff with the person on your team who’ll own it',
+  'Written instructions, so you never depend on us',
+  'Fixes for 30 days after launch',
+  'Everything runs on accounts in your name',
+]
+
+// Keep it running and Managed publish their terms here and in the FAQ; change
+// both together.
+const PLANS = [
+  {
+    name: 'Keep it running',
+    price: '$500',
+    cadence: 'per month, per build',
+    secondary: 'Starts after the 30 days of fixes',
+    body: 'We keep one finished build working.',
+    points: [
+      'We watch for failed runs and fix what breaks',
+      'We update the build when one of your systems changes how it connects',
+      'A reply within 1 business day',
+      'Anything new, like another step, another system, or a new report, is quoted as a new build',
+    ],
+  },
+  {
+    name: 'Managed',
+    price: '$1,000',
+    cadence: 'per month',
+    secondary: 'Every build we made for you',
+    body: 'Every build kept running, plus a weekly check that each one is doing its job.',
+    points: [
+      'Every build we made for you kept running, with a reply within 1 business day',
+      'A weekly check of what your builds produced against your systems. When something looks off, we flag it and fix it once you approve',
+      'One small improvement a month to a build you already have, using the systems it already connects',
+      'Unused improvements don’t carry over',
+      'A 30-minute monthly review with the person who owns your builds',
     ],
   },
   {
     name: 'Ops Essential',
     price: '$5,000',
     cadence: 'per month',
-    secondary: '1 Workflow Sprint at a time',
+    secondary: '1 build at a time',
     badge: 'Recommended',
-    body: 'One Workflow Sprint always in progress, and a monthly check that your numbers agree across systems.',
+    body: 'One build always in progress, and a monthly check that your numbers agree across systems.',
     points: [
-      // Fixed price, so the limits are written here. Past them is Growth (see the
-      // footnote under the cards).
-      'One Workflow Sprint in progress at a time: one process, up to 2 systems, one location',
+      // Fixed price, so the limits are written here. They match the Small build.
+      // Past them is Growth (see the footnote under the cards).
+      'One build in progress at a time: one process, up to 2 systems, one location',
       'A 30-minute priorities meeting every other week',
       'A monthly numbers review: whether your job, billing, and payroll numbers match across systems, and what to fix where they don’t',
       'Clean numbers all year, ready for your CPA at year-end and your workers’ comp audit',
@@ -66,11 +132,11 @@ const TIERS = [
     // price out of line with the others.
     price: '$10,000+',
     cadence: 'per month',
-    secondary: 'Starting price · 2 Sprints at a time*',
+    secondary: 'Starting price · 2 builds at a time*',
     body: 'Two builds at once plus hands-on operations leadership, priced to your locations, systems, and team.',
     points: [
       'Everything in Essential, with a weekly 45-minute priorities meeting',
-      'Two Workflow Sprints in progress at a time',
+      'Two builds in progress at a time',
       'Builds across more than 2 systems or several locations, scoped in your Statement of Work',
       'Team training when each build goes live',
       'A quarterly software and vendor review: duplicate seats, overlapping tools, and renewals coming due',
@@ -116,10 +182,10 @@ const REMOTE_DAY = [
 
 // On-site vs remote monthly plans. Framed as two equal ways to work: what is
 // shared comes first, then each mode is described by what it includes, never by
-// what it lacks. Keep the Sprint counts and meeting cadence in step with TIERS.
+// what it lacks. Keep the build counts and meeting cadence in step with PLANS.
 const INCLUDED_EITHER_WAY = [
   'Same monthly price',
-  '1 Workflow Sprint at a time on Essential, 2 on Growth',
+  '1 build at a time on Essential, 2 on Growth',
   'A priorities meeting every other week on Essential, weekly on Growth',
   'The same reports on what we built and what it saved',
 ]
@@ -129,7 +195,7 @@ const WORK_MODES = [
     name: 'On-site (Sacramento area)',
     points: [
       'We work inside your operation, at your location',
-      'Site visits whenever a Sprint needs eyes on the work',
+      'Site visits whenever a build needs eyes on the work',
     ],
   },
   {
@@ -158,6 +224,72 @@ function Bullets({ items }) {
   )
 }
 
+// One group of four price cards. Subgrid puts every card's label, title, price,
+// secondary line, body, list and button on shared row tracks, so the prices
+// line up across a row even when a title wraps.
+function TierGrid({ tiers, className }) {
+  return (
+    <div className={`${className} grid gap-5 sm:grid-cols-2 lg:grid-cols-4`}>
+      {tiers.map((tier) => (
+        <div
+          key={tier.name}
+          className={`card flex flex-col p-7 sm:grid sm:grid-rows-subgrid sm:row-span-7 sm:gap-y-0 ${tier.badge ? 'ring-1 ring-accent' : ''}`}
+        >
+          <div className="flex min-h-6 items-start justify-between gap-2">
+            <span className="mono text-muted">{tier.cadence}</span>
+            {tier.badge && (
+              <span className="mono rounded-full bg-accent px-2.5 py-1 text-white">
+                {tier.badge}
+              </span>
+            )}
+          </div>
+          <h3
+            className="mt-5 text-xl text-ink"
+            style={{ fontWeight: 600, letterSpacing: '-0.02em' }}
+          >
+            {tier.name}
+          </h3>
+          <div
+            className="mt-4 text-4xl text-ink"
+            style={{ fontWeight: 600, letterSpacing: '-0.04em' }}
+          >
+            {tier.price}
+          </div>
+          {/* Always rendered so every card keeps the same row count for the subgrid. */}
+          <p className="mono mt-2 text-accent" aria-hidden={tier.secondary ? undefined : true}>
+            {tier.secondary}
+          </p>
+          <p className="mt-4 leading-relaxed text-muted">{tier.body}</p>
+          <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-6">
+            {tier.points.map((point) => (
+              <li key={point} className="flex gap-3 text-[0.9375rem] text-ink">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.45rem] block shrink-0 bg-accent"
+                  style={{ width: 7, height: 7, borderRadius: 2 }}
+                />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <BookingLink variant="outline-ink" className="mt-7">
+            Book a 15-minute call
+          </BookingLink>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function GroupLabel({ label, line, className }) {
+  return (
+    <div className={className}>
+      <span className="mono text-accent">{label}</span>
+      <p className="mt-2 max-w-2xl leading-relaxed text-muted">{line}</p>
+    </div>
+  )
+}
+
 // Sacramento-Roseville-Folsom metro medians, BLS OEWS May 2025, checked on
 // 2026-10-26 in the BLS OEWS query system (data.bls.gov/oes, area 0040900).
 // Medians, not means, because they are the conservative number. Update each
@@ -180,6 +312,37 @@ const HIRE_COSTS = [
   },
 ]
 
+// Market ranges come from published pricing pages, recorded with sources and
+// dates in Yui’s internal pricing reference (Dec 2026). Refresh every quarter.
+// Never name other firms on the site.
+const MARKET_RATES = [
+  {
+    work: 'A paid look at how your operations run',
+    market: 'Free to $7,500',
+    yui: 'Ops Assessment: $1,500, credited to your first month if you sign within two weeks',
+  },
+  {
+    work: 'One process across up to 2 systems',
+    market: '$2,500 to $6,000',
+    yui: 'Small build: from $3,500',
+  },
+  {
+    work: 'Several systems working as one',
+    market: '$6,000 to $25,000+',
+    yui: 'Connected build: from $7,000. Custom build: quoted',
+  },
+  {
+    work: 'Keeping a build running',
+    market: '$199 to $500 a month',
+    yui: 'Keep it running: $500 a month per build',
+  },
+  {
+    work: 'Running it plus monthly improvements',
+    market: '$750 to $2,500 a month',
+    yui: 'Managed: $1,000 a month, with a weekly check of the work',
+  },
+]
+
 export default function Pricing() {
   return (
     <section id="pricing" className="border-b border-line bg-paper">
@@ -193,67 +356,33 @@ export default function Pricing() {
           to month. We would rather earn them than lock you in.
         </p>
 
-        {/* Subgrid puts every card's label, title, price, team price, body, list and
-            button on shared row tracks, so the prices line up across a row even
-            when a title wraps or only one card has a team price. */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {TIERS.map((tier) => (
-            <div
-              key={tier.name}
-              className={`card flex flex-col p-7 sm:grid sm:grid-rows-subgrid sm:row-span-7 sm:gap-y-0 ${tier.badge ? 'ring-1 ring-accent' : ''}`}
-            >
-              <div className="flex min-h-6 items-start justify-between gap-2">
-                <span className="mono text-muted">{tier.cadence}</span>
-                {tier.badge && (
-                  <span className="mono rounded-full bg-accent px-2.5 py-1 text-white">
-                    {tier.badge}
-                  </span>
-                )}
-              </div>
-              <h3
-                className="mt-5 text-xl text-ink"
-                style={{ fontWeight: 600, letterSpacing: '-0.02em' }}
-              >
-                {tier.name}
-              </h3>
-              <div
-                className="mt-4 text-4xl text-ink"
-                style={{ fontWeight: 600, letterSpacing: '-0.04em' }}
-              >
-                {tier.price}
-              </div>
-              {/* Always rendered so every card keeps the same row count for the subgrid. */}
-              <p className="mono mt-2 text-accent" aria-hidden={tier.secondary ? undefined : true}>
-                {tier.secondary}
-              </p>
-              <p className="mt-4 leading-relaxed text-muted">{tier.body}</p>
-              <ul className="mt-6 flex-1 space-y-2.5 border-t border-line pt-6">
-                {tier.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-[0.9375rem] text-ink">
-                    <span
-                      aria-hidden="true"
-                      className="mt-[0.45rem] block shrink-0 bg-accent"
-                      style={{ width: 7, height: 7, borderRadius: 2 }}
-                    />
-                    {point}
-                  </li>
-                ))}
-              </ul>
-              <BookingLink variant="outline-ink" className="mt-7">
-                Book a 15-minute call
-              </BookingLink>
-            </div>
-          ))}
+        <GroupLabel
+          className="mt-14"
+          label="Step 1 · Get it built"
+          line="Start with an assessment, or go straight to a build sized to the systems it connects."
+        />
+        <TierGrid tiers={BUILDS} className="mt-6" />
+
+        <div className="mt-6 border-t border-line pt-6">
+          <h4 className="mono text-muted">Every build includes</h4>
+          <Bullets items={BUILD_INCLUDES} />
         </div>
 
+        <GroupLabel
+          className="mt-14"
+          label="Step 2 · After launch"
+          line="Hand it off and run it yourself with the written instructions, with no monthly fee from us. Or keep us on:"
+        />
+        <TierGrid tiers={PLANS} className="mt-6" />
+
         <p className="mt-5 text-sm text-muted">
-          Build management ($500 a month) keeps one finished build running. Ops Essential
-          keeps building: a new Workflow Sprint always in progress, plus the monthly
-          numbers review. Both monthly plans are a month-to-month subscription, with 30 days’ notice to
-          cancel. Your monthly rate stays locked for as long as you stay on the same plan.
-          Need more locations or systems than Essential covers? That’s Growth. *Growth
-          starts at $10,000 a month and is priced in your Statement of Work, based on your
-          locations, systems, and team size.
+          Keep it running covers one build. Managed covers every build we made for you and
+          checks their work each week. Ops Essential keeps building: a new build always in
+          progress, plus the monthly numbers review. All monthly plans are month to month,
+          with 30 days’ notice to cancel. Your monthly rate stays locked for as long as you
+          stay on the same plan. Need more locations or systems than Essential covers?
+          That’s Growth. *Growth starts at $10,000 a month and is priced in your Statement
+          of Work, based on your locations, systems, and team size.
         </p>
 
         <div id="remote-assessment" className="card mt-5 p-7 sm:p-8">
@@ -329,8 +458,8 @@ export default function Pricing() {
           </h3>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted">
             We’re based in Sacramento and work on-site across the area. Further out, we
-            run the same plans remotely. The Workflow Sprints, the priorities meetings, and
-            the reporting don’t change. What changes is where we work, not what you get.
+            run the same plans remotely. The builds, the priorities meetings, and the
+            reporting don’t change. What changes is where we work, not what you get.
           </p>
           <div className="mt-6 border-t border-line pt-6">
             <h4 className="mono text-muted">Included either way</h4>
@@ -384,18 +513,26 @@ export default function Pricing() {
           </p>
         </div>
 
-        <div className="card mt-5 flex flex-col gap-5 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <div>
-            <span className="mono text-accent">Custom engagements</span>
-            <p className="mt-3 max-w-xl leading-relaxed text-muted">
-              Multi-location, a team to build alongside, or something that does not fit a
-              tier? We scope those directly. Tell us what you are dealing with and we will
-              tell you what it takes.
-            </p>
-          </div>
-          <a href={`mailto:${EMAIL}`} className="btn btn-accent shrink-0">
-            Email us
-          </a>
+        <div className="card mt-5 p-7 sm:p-8">
+          <span className="mono text-accent">What this usually costs</span>
+          <dl className="mt-5 divide-y divide-line border-y border-line">
+            {MARKET_RATES.map((row) => (
+              <div
+                key={row.work}
+                className="grid gap-1 py-4 sm:grid-cols-[14rem_11rem_minmax(0,1fr)] sm:items-baseline sm:gap-6"
+              >
+                <dt className="text-ink" style={{ fontWeight: 600 }}>
+                  {row.work}
+                </dt>
+                <dd className="text-ink">{row.market}</dd>
+                <dd className="text-muted">{row.yui}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm text-muted">
+            Published prices from Sacramento-area firms and national providers, checked
+            October to December 2026. Many firms only quote privately, so real quotes vary.
+          </p>
         </div>
       </div>
     </section>

@@ -53,28 +53,42 @@ describe('homepage', () => {
     expect(screen.getByText(/no email required/i)).toBeInTheDocument()
   })
 
-  it('shows all four price points and the custom-engagement callout', () => {
+  it('shows every price point', () => {
     renderRoute('/')
-    for (const price of ['$1,500', 'First call is free', '$3,500+', '$5,000', '$10,000+']) {
+    for (const price of [
+      '$1,500',
+      'First call is free',
+      '$3,500+',
+      '$7,000+',
+      'Quoted',
+      '$500',
+      '$1,000',
+      '$5,000',
+      '$10,000+',
+    ]) {
       expect(screen.getByText(price)).toBeInTheDocument()
     }
-    // Essential is the recommended plan at a fixed price. The Sprint and Growth are
-    // starting prices: the Sprint is quoted before work starts, Growth set by SOW.
+    // Essential is the recommended plan at a fixed price. Small, Connected and
+    // Growth are starting prices: the builds are quoted before work starts,
+    // Growth is set by SOW.
     expect(screen.getByText('Recommended')).toBeInTheDocument()
-    expect(screen.getAllByText(/starting price/i)).toHaveLength(2)
+    expect(screen.getAllByText(/starting price/i)).toHaveLength(3)
     expect(screen.queryByText(/best value/i)).toBeNull()
-    expect(screen.getByText(/custom engagements/i)).toBeInTheDocument()
+    const pricing = document.getElementById('pricing')
+    expect(within(pricing).getByRole('heading', { name: 'Custom build' })).toBeInTheDocument()
   })
 
-  // The Sprint's system limit is what keeps one price from covering a 1-system
-  // job and a 5-system job alike. Guard it and the over-limit rule together.
-  it('defines the scope of one Workflow Sprint', () => {
+  // The build sizes are what keep one price from covering a 1-system job and a
+  // 5-system job alike. The Workflow Sprint name was retired in Dec 2026.
+  it('defines the build sizes', () => {
     renderRoute('/')
     const pricing = document.getElementById('pricing')
     expect(pricing.textContent).toMatch(/one process, connecting up to 2 of the systems/i)
-    expect(pricing.textContent).toMatch(/more than 2 systems\? we split it into phases/i)
+    expect(pricing.textContent).toMatch(/up to 3 of the systems you already use, working together/i)
+    expect(pricing.textContent).toMatch(/more than 3 systems, or your own hub or app/i)
     // The quarterly caps were retired; the at-a-time limit is the only cap.
     expect(pricing.textContent).not.toMatch(/per quarter/i)
+    expect(document.body.textContent).not.toMatch(/workflow sprint/i)
   })
 
   // Essential is a fixed price, so its limits are on the card and anything past
@@ -88,21 +102,43 @@ describe('homepage', () => {
     expect(pricing.textContent).toMatch(/rate stays locked for as long as you stay on the same plan/i)
   })
 
-  // Build management is optional: the Sprint card offers it after the 30 days of
-  // fixes, and the FAQ carries its terms. The price must agree in both places.
-  it('offers build management after a Sprint and states its terms', () => {
+  // Keep it running is optional after launch: its card is in the after-launch
+  // group, and the FAQ carries its terms. The price must agree in both places.
+  it('offers Keep it running and states its terms', () => {
     renderRoute('/')
     const pricing = document.getElementById('pricing')
-    expect(pricing.textContent).toMatch(/run it yourself, or we’ll keep it running for \$500 a month/i)
+    expect(pricing.textContent).toMatch(/keep it running/i)
+    expect(pricing.textContent).toMatch(/\$500/)
     const faq = document.getElementById('faq')
-    expect(faq.textContent).toMatch(/what does build management cover\?/i)
+    expect(faq.textContent).toMatch(/what does keep it running cover\?/i)
     expect(faq.textContent).toMatch(/\$500 a month per build/i)
     expect(faq.textContent).toMatch(/reply within 1 business day/i)
   })
 
+  // Managed publishes its terms on its card and in the FAQ. Change both together.
+  it('offers Managed and states its terms', () => {
+    renderRoute('/')
+    const pricing = document.getElementById('pricing')
+    expect(pricing.textContent).toMatch(/managed/i)
+    expect(pricing.textContent).toMatch(/\$1,000/)
+    expect(pricing.textContent).toMatch(/weekly check/i)
+    const faq = document.getElementById('faq')
+    expect(faq.textContent).toMatch(/what does managed cover\?/i)
+    expect(faq.textContent).toMatch(/unused improvements don’t carry over/i)
+  })
+
+  // Published market ranges sit beside Yui's prices. Firms stay unnamed.
+  it('shows what the market usually charges', () => {
+    renderRoute('/')
+    const pricing = document.getElementById('pricing')
+    expect(pricing.textContent).toMatch(/what this usually costs/i)
+    expect(pricing.textContent).toMatch(/\$2,500 to \$6,000/)
+    expect(pricing.textContent).toMatch(/many firms only quote privately/i)
+  })
+
   // Builds run on accounts in the client's name from day one, so leaving moves
-  // nothing. This is what keeps "so you never depend on us" on the Sprint card
-  // true, and it must match the client agreement.
+  // nothing. This is what keeps "so you never depend on us" in the "Every build
+  // includes" block true, and it must match the client agreement.
   it('says the client owns every build and its accounts', () => {
     renderRoute('/')
     const faq = document.getElementById('faq')
@@ -115,12 +151,13 @@ describe('homepage', () => {
   })
 
   // The Ownership section restates the FAQ's ownership terms. The hosted app is
-  // the one exception, so the Sprint-build wording and the Security link must stay.
+  // the one exception, so the "build we make for you" wording and the Security link
+  // must stay.
   it('lists the ownership terms and points the app exception at Security', () => {
     renderRoute('/')
     const section = document.getElementById('ownership')
     expect(section.querySelectorAll('li')).toHaveLength(6)
-    expect(section.textContent).toMatch(/every workflow sprint build runs on accounts in your name/i)
+    expect(section.textContent).toMatch(/every build we make for you runs on accounts in your name/i)
     expect(section.textContent).toMatch(/if you leave, we remove our access/i)
     const faq = document.getElementById('faq')
     expect(faq.textContent).toMatch(/operations hub app is the exception/i)
@@ -263,13 +300,13 @@ describe('remote assessment', () => {
 })
 
 describe('remote monthly plans', () => {
-  it('presents on-site and remote as equal, with the same price and sprints', () => {
+  it('presents on-site and remote as equal, with the same price and builds', () => {
     renderRoute('/')
     const card = document.getElementById('remote-plans')
     expect(card).toBeTruthy()
     expect(card.textContent).toMatch(/two ways to work with us\. one price\./i)
     expect(card.textContent).toMatch(/same monthly price/i)
-    expect(card.textContent).toMatch(/1 Workflow Sprint at a time on Essential, 2 on Growth/)
+    expect(card.textContent).toMatch(/1 build at a time on Essential, 2 on Growth/)
     expect(card.textContent).toMatch(/every other week on Essential, weekly on Growth/)
     expect(card.textContent).toMatch(/reserved working time/i)
     // Remote is described by what it includes, never by what it lacks.
