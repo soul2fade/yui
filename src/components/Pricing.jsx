@@ -13,11 +13,12 @@ const BUILDS = [
   {
     name: 'Ops Assessment',
     price: '$1,500',
-    cadence: 'one day, on-site or remote',
+    cadence: 'one morning, on-site or remote',
     secondary: 'First call is free',
-    body: 'A full day inside your operation. We find where time, margin, and capacity are leaking, and leave you a ranked plan to fix it.',
+    body: 'One morning inside your operation. We find where time, margin, and capacity are leaking, and leave you a ranked plan to fix it.',
     points: [
-      'A full day on-site with your operations manager',
+      'One morning with your operations manager, on-site or over video',
+      'Under 2 hours of the owner’s time, results meeting included',
       'Where your time and money actually go',
       'A software audit: duplicate seats, overlapping tools, and shelfware to retire',
       'A ranked to-do list you can work through yourself',
@@ -154,14 +155,15 @@ const PLANS = [
   },
 ]
 
-// The remote assessment runs the same day as the on-site one, over video. These
-// times must match the Cal.com event (435 minutes from 9:00) and its
+// The remote assessment runs the same morning as the on-site one, over video. These
+// times must match the Cal.com event (180 minutes from 9:00) and its
 // "Assessment Days" schedule.
 const REMOTE_DAY = [
   {
-    time: 'Before the day',
+    time: 'Beforehand',
     what: 'View-only access',
-    detail: 'You grant read access to the systems you want reviewed. Nothing gets changed.',
+    detail:
+      'You give us view-only logins at least 2 business days ahead. Nothing gets changed. If a login would cost you an extra seat, we review that system on your screen instead.',
   },
   {
     time: '9:00 to 9:45',
@@ -172,19 +174,18 @@ const REMOTE_DAY = [
     time: '10:00 to 12:00',
     what: 'Live walkthrough',
     detail:
-      'Your team shares their screen while doing real job entry, invoicing and dispatch. We watch, we don’t interrupt.',
+      'Your team shares their screen while doing real job entry, invoicing and dispatch. We watch, we don’t interrupt. Your part is done by noon.',
   },
-  { time: '12:00 to 1:00', what: 'Lunch', detail: 'Cameras off.' },
   {
-    time: '1:00 to 3:00',
+    time: 'That afternoon',
     what: 'Software review',
     detail:
-      'Settings, duplicate seats, broken exports, and steps done twice. Your team only joins if we have questions.',
+      'We go through settings, duplicate seats, broken exports, and steps done twice. Nobody on your team needs to join.',
   },
   {
-    time: '3:30 to 4:15',
-    what: 'Findings briefing',
-    detail: 'The top 3 fixes we found, before we sign off.',
+    time: 'Within 3 business days',
+    what: 'Results meeting',
+    detail: 'One hour online. You get the written report, and we walk through the top 3 fixes.',
   },
 ]
 
@@ -429,7 +430,7 @@ export default function Pricing() {
           </h3>
           <p className="mt-3 max-w-2xl leading-relaxed text-muted">
             If a site visit doesn’t fit your schedule or your location, we run the same
-            one-day Ops Assessment online. One booking, one day, same report, same $1,500,
+            one-morning Ops Assessment online. One booking, one morning, same report, same $1,500,
             credited in full to your first month if you start a monthly plan within two
             weeks of your results.
           </p>
@@ -448,8 +449,8 @@ export default function Pricing() {
             ))}
           </dl>
           <p className="mt-4 text-sm text-muted">
-            Written report within 3 business days, then a results meeting online. Paid when
-            you book.
+            The $1,500 covers one location. Add $250 for each extra location, over video. Paid
+            when you book. Times are Pacific.
           </p>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a
