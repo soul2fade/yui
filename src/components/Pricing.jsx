@@ -160,27 +160,21 @@ const PLANS = [
 // "Assessment Days" schedule.
 const REMOTE_DAY = [
   {
-    time: 'Beforehand',
-    what: 'View-only access',
-    detail:
-      'You give us view-only logins at least 2 business days ahead. Nothing gets changed. If a login would cost you an extra seat, we review that system on your screen instead.',
-  },
-  {
     time: '9:00 to 9:45',
     what: 'Owner alignment',
     detail: 'Your priorities and where you think time and money are leaking.',
   },
   {
-    time: '10:00 to 12:00',
+    time: '10:00 to 11:15',
     what: 'Live walkthrough',
     detail:
-      'Your team shares their screen while doing real job entry, invoicing and dispatch. We watch, we don’t interrupt. Your part is done by noon.',
+      'Your team shares their screen while doing real job entry, invoicing and dispatch. We watch, we don’t interrupt.',
   },
   {
-    time: 'That afternoon',
+    time: '11:15 to 12:00',
     what: 'Software review',
     detail:
-      'We go through settings, duplicate seats, broken exports, and steps done twice. Nobody on your team needs to join.',
+      'On your screen, with no logins to set up: settings, duplicate seats, broken exports, and steps done twice. You’re done by noon.',
   },
   {
     time: 'Within 3 business days',

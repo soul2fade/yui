@@ -319,6 +319,9 @@ describe('remote assessment', () => {
     expect(card.textContent).toMatch(/within 3 business days\s*results meeting/i)
     expect(card.textContent).toMatch(/add \$250 for each extra location, over video/i)
     expect(card.textContent).not.toMatch(/1:00 to 3:00|3:30 to 4:15/)
+    // The assessment happens on the client's screen. Nowhere on the page asks for a login.
+    expect(card.textContent).toMatch(/no logins to set up/i)
+    expect(document.body.textContent).not.toMatch(/view-only/i)
   })
 })
 

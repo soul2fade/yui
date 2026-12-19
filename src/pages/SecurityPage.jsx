@@ -60,7 +60,7 @@ const SECTIONS = [
     content: [
       {
         type: 'p',
-        text: 'Workflows we build outside the app run on accounts in your name, billed to you directly. Assessments use view-only access, and when an engagement ends we remove our access.',
+        text: 'Workflows we build outside the app run on accounts in your name, billed to you directly. Assessments need no logins: we review your software with you, on your screen. When an engagement ends, we remove our access.',
       },
     ],
   },

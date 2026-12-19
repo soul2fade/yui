@@ -31,9 +31,8 @@ export const APP_URL = 'app.thebenchcoo.com'
 export const BOOKING_HREF = 'https://cal.com/yuiops/fit-call'
 
 // Paid booking for the remote Ops Assessment. The Cal.com event takes the
-// $1,500 through Stripe at booking and requires the view-only access agreement,
-// so this link skips the fit call on purpose. The card that uses it offers the
-// fit call alongside for anyone not ready to pay.
+// $1,500 through Stripe at booking, so this link skips the fit call on purpose.
+// The card that uses it offers the fit call alongside for anyone not ready to pay.
 export const REMOTE_ASSESSMENT_HREF = 'https://cal.com/yuiops/remote-ops-assessment'
 
 export const NAV_LINKS = [
