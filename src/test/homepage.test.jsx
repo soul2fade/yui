@@ -307,6 +307,22 @@ describe('remote assessment', () => {
     expect(card.textContent).toMatch(/9:00 to 9:45/)
     expect(card.querySelector('a[href="https://cal.com/yuiops/fit-call"]')).toBeTruthy()
   })
+
+  it('presents the assessment as one morning, with a results meeting and an extra-location price', () => {
+    renderRoute('/')
+    const pricing = document.getElementById('pricing')
+    expect(pricing.textContent).toMatch(/one morning, on-site or remote/i)
+    expect(pricing.textContent).toMatch(/under 2 hours of the owner’s time/i)
+    expect(pricing.textContent).not.toMatch(/full day|one-day/i)
+    const card = document.getElementById('remote-assessment')
+    expect(card.textContent).toMatch(/done by noon/i)
+    expect(card.textContent).toMatch(/within 3 business days\s*results meeting/i)
+    expect(card.textContent).toMatch(/add \$250 for each extra location, over video/i)
+    expect(card.textContent).not.toMatch(/1:00 to 3:00|3:30 to 4:15/)
+    // The assessment happens on the client's screen. Nowhere on the page asks for a login.
+    expect(card.textContent).toMatch(/no logins to set up/i)
+    expect(document.body.textContent).not.toMatch(/view-only/i)
+  })
 })
 
 describe('remote monthly plans', () => {

@@ -12,7 +12,7 @@ const SECURITY_LINK_CLASS =
   'text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent'
 
 const TERMS = [
-  'Assessment access is view-only. Nothing gets changed.',
+  'The assessment needs no logins. We look at your software with you, on your screen.',
   'Every build we make for you runs on accounts in your name.',
   'Any new service a build needs is billed to you directly, with the cost in your Statement of Work before work starts.',
   'You keep every build we make for you and its written instructions.',

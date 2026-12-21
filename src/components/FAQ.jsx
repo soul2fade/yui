@@ -21,7 +21,7 @@ const QUESTIONS = [
   },
   {
     q: 'What access do you need to our systems?',
-    a: 'For the assessment, view-only access to the systems you want reviewed. Nothing gets changed. Anything a build needs is written into the Statement of Work before work starts.',
+    a: 'None for the assessment. We look at your software with you, on your screen, so there are no logins to set up. Anything a build needs is written into the Statement of Work before work starts.',
   },
   {
     q: 'How does the $1,500 assessment credit work?',
